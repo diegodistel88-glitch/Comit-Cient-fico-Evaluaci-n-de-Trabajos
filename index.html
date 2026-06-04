@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Comité Científico - Rúbrica Jornadas de Salud La Pampa 2026</title>
+    <!-- Librería html2pdf para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 30px 20px;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0b3b3f 0%, #1a6d6f 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            opacity: 0.95;
+            margin-bottom: 8px;
+        }
+        .header .lema {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-style: italic;
+            margin-top: 8px;
+            border-left: 3px solid #ffcd7e;
+            padding-left: 15px;
+            display: inline-block;
+        }
+        .header .fecha-lugar {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 40px;
+        }
+
+        /* cards */
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .card-header {
+            background: #f8fafc;
+            padding: 18px 25px;
+            border-bottom: 2px solid #dce5ec;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .card-header span {
+            background: #1a6d6f;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+        }
+
+        .card-body {
+            padding: 25px 30px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #1e4a4c;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a6d6f;
+            box-shadow: 0 0 0 3px rgba(26,109,111,0.2);
+        }
+
+        .criterios-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .criterio-item {
+            background: #fefefe;
+            border: 1px solid #e2edf2;
+            border-radius: 20px;
+            padding: 15px 20px;
+            transition: background 0.1s;
+        }
+
+        .criterio-num {
+            font-weight: 800;
+            color: #0b5e5e;
+            background: #e0f2f0;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-right: 12px;
+        }
+
+        .criterio-titulo {
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .criterio-desc {
+            font-size: 0.85rem;
+            color: #2c5a66;
+            margin: 10px 0 12px 0;
+            line-height: 1.4;
+            background: #f9fbfd;
+            padding: 8px 12px;
+            border-radius: 14px;
+        }
+
+        .puntaje-opciones {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .puntaje-opciones label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .puntaje-opciones input {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #1a6d6f;
+        }
+
+        .metodologia-box {
+            background: #f0f9f4;
+            border-left: 5px solid #2b8c6e;
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .resultado-card {
+            background: #eafaf1;
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .puntaje-final {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0f3b3d;
+        }
+
+        .categoria-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background: #1e6f6f;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 10px 5px;
+        }
+        .btn-pdf {
+            background: #b33b2c;
+        }
+        .btn-pdf:hover {
+            background: #8e2e21;
+        }
+        .btn-clear {
+            background: #94a3b8;
+        }
+        .btn:hover {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .observaciones {
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            border-radius: 20px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #5b7a7c;
+        }
+        hr {
+            margin: 15px 0;
+        }
+        /* Estilo para el resumen (PDF) */
+        .resumen-pdf {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 1px solid #cbd5e1;
+        }
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ccc;
+            padding: 6px 0;
+        }
+        @media (max-width: 700px) {
+            .card-body {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Jornadas Interdisciplinarias de Salud de La Pampa 2026</h1>
+        <h2>Rúbrica de Evaluación Científica</h2>
+        <div class="lema">"Hechos que cuidan, cuidados que transforman: Salud en La Pampa"</div>
+        <div class="fecha-lugar">📅 12 y 13 de noviembre 2026 | 📍 Santa Rosa - Complejo Sanitario Favaloro</div>
+    </div>
+
+    <form id="evalForm">
+        <!-- SECCIÓN DATOS TRABAJO -->
+        <div class="card">
+            <div class="card-header">
+                📄 Datos del trabajo
+                <span>Comité Científico</span>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Título del trabajo *</label>
+                        <input type="text" id="titulo" placeholder="Ej: Mejora en cuidados neonatales..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de trabajo</label>
+                        <select id="tipoTrabajo">
+                            <option value="investigacion">Investigación original</option>
+                            <option value="taller">Taller de simulación</option>
+                            <option value="experiencia">Experiencia clínica / asistencial</option>
+                            <option value="caso">Relato de caso clínico</option>
+                            <option value="revision">Revisión bibliográfica o narrativa</option>
+                            <option value="mejora">Proyecto de mejora de calidad</option>
+                            <option value="edu_inter">Experiencia de educación interprofesional</option>
+                            <option value="relato_ens">Relato de experiencia en enseñanza</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Área principal</label>
+                        <input type="text" id="area" placeholder="Neonatología / UCIN / Salud Mental / APS ...">
+                    </div>
+                    <div class="form-group">
+                        <label>Profesiones involucradas</label>
+                        <input type="text" id="profesiones" placeholder="Enfermería, Kinesiología, Medicina...">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Presentador/a</label>
+                        <input type="text" id="presentador" placeholder="Nombre y filiación">
+                    </div>
+                    <div class="form-group">
+                        <label>Evaluador/a</label>
+                        <input type="text" id="evaluador" placeholder="Nombre del evaluador">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRITERIOS GENERALES 1 a 17 -->
+        <div class="card">
+            <div class="card-header">
+                🔍 Criterios de evaluación (puntaje 0 a 3 por cada uno)
+                <span>Marque según desempeño</span>
+            </div>
+            <div class="card-body">
+                <div class="criterios-grid" id="criteriosList"></div>
+            </div>
+        </div>
+
+        <!-- Metodología específica (Criterio N°5 ampliado) -->
+        <div class="card">
+            <div class="card-header">
+                ⚙️ Metodología según tipo de trabajo (Ítem especial)
+            </div>
+            <div class="card-body">
+                <div class="metodologia-box">
+                    <p><strong>📌 Evaluación especial para Metodología/Desarrollo:</strong> Puntaje adicional que se suma al total (máximo 3 puntos).</p>
+                    <div class="puntaje-opciones" id="metodologiaPuntaje"></div>
+                    <div id="descripcionMetodologia" style="margin-top: 12px; font-style: italic; background:#fff; padding: 10px; border-radius: 16px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Factor interdisciplina -->
+        <div class="card">
+            <div class="card-header">
+                🤝 Factor Interdisciplina
+            </div>
+            <div class="card-body">
+                <p>¿El trabajo incluye <strong>2 o más profesiones de la salud</strong> (Enfermería, Kinesiología, Medicina, Psicología u otras) y la colaboración es explícita?</p>
+                <div class="puntaje-opciones" style="margin-top: 12px;">
+                    <label><input type="radio" name="interdisciplina" value="3"> ✅ Sí (sumar 3 puntos)</label>
+                    <label><input type="radio" name="interdisciplina" value="0" checked> ❌ No (sumar 0 puntos)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="card">
+            <div class="card-header">
+                📝 Observaciones y resultado final
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Observaciones (obligatorio si puntaje total &lt; 38 o dudas éticas)</label>
+                    <textarea rows="3" id="observaciones" placeholder="Fortalezas, debilidades, aspectos a mejorar..."></textarea>
+                </div>
+                <div class="resultado-card" id="resultadoPanel">
+                    <div><strong>Puntaje total ponderado:</strong> <span id="puntajeFinal" class="puntaje-final">0</span> / 57</div>
+                    <div id="categoriaTexto"></div>
+                    <div id="decisionRecomendada" style="font-weight: bold; margin: 10px 0;"></div>
+                    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                        <button type="button" class="btn" id="calcularBtn">🔁 Calcular puntaje</button>
+                        <button type="button" class="btn btn-clear" id="limpiarBtn">🧹 Limpiar formulario</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen automático por criterio con puntaje -->
+        <div class="card" id="resumenCard">
+            <div class="card-header">
+                📊 Resumen detallado por criterio
+                <span>Puntajes asignados</span>
+            </div>
+            <div class="card-body" id="resumenDetalle">
+                <p style="color: gray;">Presione "Calcular puntaje" para visualizar el desglose de cada criterio con su puntaje.</p>
+            </div>
+            <div style="padding: 0 25px 25px 25px;">
+                <button type="button" class="btn btn-pdf" id="descargarPDFBtn">📄 Descargar evaluación completa en PDF</button>
+            </div>
+        </div>
+    </form>
+    <footer>
+        Rúbrica oficial para trabajos científicos - Comité evaluador. Puntaje máximo 57 puntos. Según bases, todos los trabajos participan, pero la puntuación define menciones y premios.
+    </footer>
+</div>
+
+<script>
+    // Definición de los 17 criterios (sin menciones de caracteres)
+    const criteriosData = [
+        { id: "c1", nombre: "Título, autores y presentador", descripcion: "Claridad, concisión, datos completos (máx 3 autores), filiación y correo del presentador." },
+        { id: "c2", nombre: "Línea temática y área principal", descripcion: "Coherencia entre el trabajo y el área seleccionada (Neonatología, Salud Mental, APS, Urgencias, etc.)." },
+        { id: "c3", nombre: "Introducción y relevancia", descripcion: "Presenta el tema, justifica su importancia y se alinea con el lema de las jornadas." },
+        { id: "c4", nombre: "Objetivos", descripcion: "Claros, bien redactados, medibles y que responden al problema planteado." },
+        { id: "c5", nombre: "Metodología / Desarrollo (según tipo)", descripcion: "El método o desarrollo es apropiado para el tipo de trabajo. Se complementa con ítem especial." },
+        { id: "c6", nombre: "Resultados / Hallazgos / Producto", descripcion: "Presenta resultados, hallazgos, productos o logros. Uso adecuado de tablas/gráficos si corresponde." },
+        { id: "c7", nombre: "Conclusiones / Consideraciones finales", descripcion: "Responden a objetivos, coherentes con los resultados y ofrecen cierre sólido." },
+        { id: "c8", nombre: "Estructura y coherencia lógica", descripcion: "Flujo ordenado: Introducción → Objetivos → Metodología → Resultados → Conclusiones." },
+        { id: "c9", nombre: "Claridad y redacción científica", descripcion: "Lenguaje técnico apropiado, ortografía correcta, redacción clara y concisa." },
+        { id: "c10", nombre: "Originalidad / Novedad / Aporte local", descripcion: "Aporta algo nuevo: adaptación local para La Pampa, población diferente, enfoque innovador." },
+        { id: "c11", nombre: "Rigor y coherencia metodológica", descripcion: "Diseño apropiado para los objetivos y bien explicado." },
+        { id: "c12", nombre: "Aplicabilidad y experiencia real", descripcion: "Basado en trabajo real en servicio, describe implementación, dificultades y logros concretos." },
+        { id: "c13", nombre: "Impacto potencial", descripcion: "Capacidad de mejorar resultados clínicos, funcionales, seguridad del paciente o eficiencia en el sistema local." },
+        { id: "c14", nombre: "Ética y conflicto de intereses", descripcion: "Menciona consentimiento, comité de ética (si aplica) y declara conflicto de intereses." },
+        { id: "c15", nombre: "Referencias y citas", descripcion: "Referencias actualizadas, pertinentes, de carácter científico y normas APA." },
+        { id: "c16", nombre: "Palabras clave", descripcion: "Presentes (3-5 palabras) y remiten a aspectos importantes del trabajo." },
+        { id: "c17", nombre: "Extensión y formato", descripcion: "Respeta extensión solicitada y formato editable enviado correctamente." }
+    ];
+
+    const descMetodologiaPorTipo = {
+        investigacion: "✓ Diseño explícito (cohorte, caso-control, transversal, intervención), población, muestra, instrumentos, análisis.",
+        taller: "✓ Descripción de simulación (baja/alta fidelidad), objetivos educativos, roles, escenario, debriefing planificado.",
+        experiencia: "✓ Contexto de implementación, población beneficiaria, descripción de intervención o programa, indicadores usados.",
+        caso: "✓ Presentación del caso (edad, sexo, antecedentes), evolución, exámenes, tratamiento, desenlace.",
+        revision: "✓ Estrategia de búsqueda (bases de datos, palabras clave), criterios de inclusión/exclusión, síntesis de hallazgos.",
+        mejora: "✓ Ciclo PDSA o similar, indicadores baseline, intervención, medición post.",
+        edu_inter: "✓ Descripción actividad, profesiones participantes, metodología educativa, evaluación del aprendizaje.",
+        relato_ens: "✓ Contexto educativo, población estudiantes, estrategia pedagógica, resultados de aprendizaje o reflexión."
+    };
+
+    function generarCriteriosHTML() {
+        const container = document.getElementById('criteriosList');
+        container.innerHTML = '';
+        criteriosData.forEach((c, idx) => {
+            const div = document.createElement('div');
+            div.className = 'criterio-item';
+            div.innerHTML = `
+                <div><span class="criterio-num">Criterio ${idx+1}</span> <span class="criterio-titulo">${c.nombre}</span></div>
+                <div class="criterio-desc">${c.descripcion}</div>
+                <div class="puntaje-opciones" data-criterio="${c.id}">
+                    <label><input type="radio" name="${c.id}" value="3"> 3 - Cumple totalmente</label>
+                    <label><input type="radio" name="${c.id}" value="2"> 2 - Cumple parcialmente</label>
+                    <label><input type="radio" name="${c.id}" value="1"> 1 - Insuficiente</label>
+                    <label><input type="radio" name="${c.id}" value="0" checked> 0 - No cumple</label>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function generarOpcionesMetodologia() {
+        const container = document.getElementById('metodologiaPuntaje');
+        container.innerHTML = '';
+        for (let val of [3,2,1,0]) {
+            let labelText = '';
+            if (val === 3) labelText = '3 - Metodología excelente (completa y ajustada)';
+            if (val === 2) labelText = '2 - Parcialmente adecuada, faltan detalles';
+            if (val === 1) labelText = '1 - Insuficiente, deficiencias importantes';
+            if (val === 0) labelText = '0 - No cumple / ausente';
+            const label = document.createElement('label');
+            label.innerHTML = `<input type="radio" name="metodologiaEspecial" value="${val}"> ${labelText}`;
+            container.appendChild(label);
+        }
+        document.querySelectorAll('input[name="metodologiaEspecial"]')[3].checked = true;
+        actualizarDescMetodologia();
+        const tipoSelect = document.getElementById('tipoTrabajo');
+        tipoSelect.addEventListener('change', actualizarDescMetodologia);
+    }
+
+    function actualizarDescMetodologia() {
+        const tipo = document.getElementById('tipoTrabajo').value;
+        const descDiv = document.getElementById('descripcionMetodologia');
+        descDiv.innerHTML = `<strong>Referencia para asignar puntaje:</strong> ${descMetodologiaPorTipo[tipo] || "Seleccione tipo de trabajo."}`;
+    }
+
+    // Obtener array de puntajes por cada criterio general
+    function obtenerPuntajesPorCriterio() {
+        let puntajes = [];
+        for (let i = 0; i < criteriosData.length; i++) {
+            const criterioId = criteriosData[i].id;
+            const radios = document.querySelectorAll(`input[name="${criterioId}"]:checked`);
+            let valor = 0;
+            if (radios.length > 0) valor = parseInt(radios[0].value);
+            puntajes.push({ nombre: criteriosData[i].nombre, puntaje: valor, max: 3 });
+        }
+        return puntajes;
+    }
+
+    function calcularPuntajeCompleto() {
+        let sumaGeneral = 0;
+        for (let i = 0; i < criteriosData.length; i++) {
+            const radios = document.querySelectorAll(`input[name="${criteriosData[i].id}"]:checked`);
+            if (radios.length > 0) sumaGeneral += parseInt(radios[0].value);
+        }
+        let metodologiaPunt = 0;
+        const radioMet = document.querySelector('input[name="metodologiaEspecial"]:checked');
+        if (radioMet) metodologiaPunt = parseInt(radioMet.value);
+        let interPunt = 0;
+        const interRadio = document.querySelector('input[name="interdisciplina"]:checked');
+        if (interRadio) interPunt = parseInt(interRadio.value);
+        const total = sumaGeneral + metodologiaPunt + interPunt;
+        return { sumaGeneral, metodologiaPunt, interPunt, total };
+    }
+
+    function actualizarResumenYPuntaje() {
+        const { sumaGeneral, metodologiaPunt, interPunt, total } = calcularPuntajeCompleto();
+        document.getElementById('puntajeFinal').innerText = total;
+
+        let categoria = "";
+        let decision = "";
+        if (total >= 48) {
+            categoria = "🏆 DESTACADO (48-57 puntos) – Recomendado para premio/mención";
+            decision = "✅ Aceptar para presentación y considerar para premio";
+        } else if (total >= 38) {
+            categoria = "📌 ESTÁNDAR (38-47 puntos) – Aceptado para presentación regular";
+            decision = "✅ Aceptar para presentación estándar";
+        } else if (total >= 28) {
+            categoria = "⚠️ CON OBSERVACIONES (28-37 puntos) – Aceptado con ajustes menores";
+            decision = "🔁 Aceptar condicional a correcciones (enviar observaciones al autor)";
+        } else {
+            categoria = "❌ NO ACEPTADO (0-27 puntos) – No supera filtro científico para competencia";
+            decision = "📋 Rechazar para presentación competitiva (permitir participación sin evaluación)";
+        }
+        document.getElementById('categoriaTexto').innerHTML = `<div class="categoria-badge" style="background:#eef2f5;">${categoria}</div>`;
+        document.getElementById('decisionRecomendada').innerHTML = `<strong>Decisión sugerida:</strong> ${decision}`;
+
+        // Generar resumen detallado de cada criterio
+        const puntajesDetalle = obtenerPuntajesPorCriterio();
+        const resumenDiv = document.getElementById('resumenDetalle');
+        let htmlResumen = `<div style="font-weight: bold; margin-bottom: 12px;">📌 Puntajes por criterio general (0-3 puntos):</div>`;
+        puntajesDetalle.forEach((item, idx) => {
+            htmlResumen += `<div class="resumen-item"><span><strong>${idx+1}. ${item.nombre}</strong></span><span>${item.puntaje} / 3</span></div>`;
+        });
+        htmlResumen += `<hr><div class="resumen-item"><strong>➕ Puntaje Metodología especial (ítem N°5)</strong><span>${metodologiaPunt} / 3</span></div>`;
+        htmlResumen += `<div class="resumen-item"><strong>🤝 Factor Interdisciplina</strong><span>${interPunt} / 3</span></div>`;
+        htmlResumen += `<div class="resumen-item" style="background:#e6f7ec; font-weight:800;"><strong>PUNTAJE TOTAL</strong><span>${total} / 57</span></div>`;
+        resumenDiv.innerHTML = htmlResumen;
+        return total;
+    }
+
+    function generarPDF() {
+        const tituloTrabajo = document.getElementById('titulo').value || "Sin título";
+        const tipo = document.getElementById('tipoTrabajo').options[document.getElementById('tipoTrabajo').selectedIndex]?.text || "";
+        const area = document.getElementById('area').value || "No especificada";
+        const profesiones = document.getElementById('profesiones').value || "No indicadas";
+        const presentador = document.getElementById('presentador').value || "No especificado";
+        const evaluador = document.getElementById('evaluador').value || "Anónimo";
+        const observaciones = document.getElementById('observaciones').value || "Sin observaciones";
+        const totalFinal = document.getElementById('puntajeFinal').innerText;
+        const categoriaTexto = document.getElementById('categoriaTexto').innerText || "";
+        const decisionFinal = document.getElementById('decisionRecomendada').innerText || "";
+
+        // Obtener resumen detallado actual (de la sección resumenDetalle)
+        const resumenHTMLActual = document.getElementById('resumenDetalle').innerHTML;
+
+        // Crear un contenedor temporal para el contenido del PDF
+        const pdfContent = document.createElement('div');
+        pdfContent.style.fontFamily = 'Segoe UI, sans-serif';
+        pdfContent.style.padding = '20px';
+        pdfContent.style.backgroundColor = 'white';
+        pdfContent.innerHTML = `
+            <div style="text-align: center; border-bottom: 2px solid #1a6d6f; margin-bottom: 20px;">
+                <h2 style="color:#0b5e5e;">Jornadas Interdisciplinarias de Salud de La Pampa 2026</h2>
+                <h3>Rúbrica de Evaluación Científica - Informe completo</h3>
+                <p><em>"Hechos que cuidan, cuidados que transforman: Salud en La Pampa"</em></p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <p><strong>Título del trabajo:</strong> ${tituloTrabajo}</p>
+                <p><strong>Tipo:</strong> ${tipo}</p>
+                <p><strong>Área principal:</strong> ${area}</p>
+                <p><strong>Profesiones:</strong> ${profesiones}</p>
+                <p><strong>Presentador/a:</strong> ${presentador}</p>
+                <p><strong>Evaluador/a:</strong> ${evaluador}</p>
+                <p><strong>Fecha evaluación:</strong> ${new Date().toLocaleDateString()}</p>
+            </div>
+            <hr/>
+            <div style="margin: 20px 0;">
+                <h4>📊 Resumen de puntajes</h4>
+                ${resumenHTMLActual}
+            </div>
+            <div style="margin: 20px 0; background:#f0f9f4; padding:12px; border-radius: 16px;">
+                <p><strong>Categoría:</strong> ${categoriaTexto.replace(/<div.*?>|<\/div>/g, '')}</p>
+                <p><strong>${decisionFinal}</strong></p>
+            </div>
+            <div style="margin-top: 20px;">
+                <h4>📝 Observaciones del evaluador</h4>
+                <p style="background:#f9f9f9; padding:12px; border-radius:12px;">${observaciones.replace(/\n/g, '<br>')}</p>
+            </div>
+            <hr/>
+            <div style="text-align: right; margin-top: 30px;">
+                <p>Firma: ${evaluador}</p>
+                <p>Comité Científico - Jornadas de Salud La Pampa 2026</p>
+            </div>
+        `;
+        const opt = {
+            margin:        [0.5, 0.5, 0.5, 0.5],
+            filename:     `Evaluacion_${tituloTrabajo.replace(/\s+/g, '_')}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, letterRendering: true },
+            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(pdfContent).save();
+    }
+
+    // Eventos
+    document.getElementById('calcularBtn').addEventListener('click', () => {
+        actualizarResumenYPuntaje();
+    });
+    document.getElementById('limpiarBtn').addEventListener('click', () => {
+        document.getElementById('evalForm').reset();
+        for (let i = 0; i < criteriosData.length; i++) {
+            const radios = document.querySelectorAll(`input[name="${criteriosData[i].id}"]`);
+            radios.forEach(r => { if (r.value === "0") r.checked = true; });
+        }
+        const metodRadios = document.querySelectorAll('input[name="metodologiaEspecial"]');
+        metodRadios.forEach(r => { if (r.value === "0") r.checked = true; });
+        const interRadios = document.querySelectorAll('input[name="interdisciplina"]');
+        interRadios.forEach(r => { if (r.value === "0") r.checked = true; });
+        document.getElementById('observaciones').value = "";
+        document.getElementById('puntajeFinal').innerText = "0";
+        document.getElementById('categoriaTexto').innerHTML = "";
+        document.getElementById('decisionRecomendada').innerHTML = "";
+        document.getElementById('resumenDetalle').innerHTML = '<p style="color: gray;">Presione "Calcular puntaje" para visualizar el desglose de cada criterio con su puntaje.</p>';
+        actualizarDescMetodologia();
+    });
+    document.getElementById('descargarPDFBtn').addEventListener('click', () => {
+        actualizarResumenYPuntaje();
+        setTimeout(() => generarPDF(), 200);
+    });
+
+    generarCriteriosHTML();
+    generarOpcionesMetodologia();
+    actualizarDescMetodologia();
+</script>
+</body>
+</html>
